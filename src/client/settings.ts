@@ -250,6 +250,55 @@ function ConfigFields({ config, setField, unsetField, onLayoutMode }: ConfigFiel
       }),
       React.createElement('span', { style: styles.hint }, '默认：对话消息区 [data-conversation-scroll]。可追加其他 Markdown 渲染区选择器。'),
     ),
+    // ── browser extensions of the same family ──
+    React.createElement(FamilyLinksInfo),
+  )
+}
+
+// ── browser extensions of the same family ──────────────────────────────────
+// Official store listings for the ADHDGoFly browser extensions and the
+// project's official website (URLs verified 2026-09-05).
+
+const OFFICIAL_SITE_URL = 'https://adhdgofly.online'
+
+const BROWSER_EXTENSIONS = [
+  {
+    label: 'Chrome 网上应用店',
+    url: 'https://chromewebstore.google.com/detail/adhdgofly-%E7%82%B9%E4%BA%AE%E4%BD%A0%E7%9A%84%E8%A7%86%E9%87%8E-chrome/bdpadkojpehfdepjjadmpjeieiddeodl',
+  },
+  {
+    label: 'Microsoft Edge 加载项',
+    url: 'https://microsoftedge.microsoft.com/addons/detail/adhdgofly-%E7%82%B9%E4%BA%AE%E4%BD%A0%E7%9A%84%E8%A7%86%E9%87%8E-edge/odleggjpbedagojaljdopcgolkcibljh',
+  },
+]
+
+const linkStyle: React.CSSProperties = {
+  color: 'var(--dsw-alias-label-primary)',
+  textDecoration: 'underline',
+  textUnderlineOffset: 2,
+}
+
+function FamilyLinksInfo(): React.ReactElement {
+  return React.createElement('div', { style: styles.field },
+    React.createElement('span', { style: styles.label }, 'ADHDGoFly 相关链接 / Related links'),
+    React.createElement('div', { style: styles.checkboxRow },
+      React.createElement('a', {
+        href: OFFICIAL_SITE_URL,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        style: linkStyle,
+      }, '官网 adhdgofly.online'),
+      BROWSER_EXTENSIONS.map((ext) => React.createElement('a', {
+        key: ext.url,
+        href: ext.url,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        style: linkStyle,
+      }, ext.label)),
+    ),
+    React.createElement('span', { style: styles.hint },
+      '同源浏览器插件（Chrome / Edge），在任意网页上做同样的词性高亮。',
+    ),
   )
 }
 

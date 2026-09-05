@@ -15,10 +15,15 @@
  */
 
 import z from '@deepseek-ai/schemastery'
-import { settingsNamespace, installSettingsSection, type SettingsNamespace } from '@deepseek-ai/dsh-settings'
+import type { SettingsProvider } from '@deepseek-ai/dsh-settings'
 
-/** Settings namespace for this plugin's configuration. */
-export const NS: SettingsNamespace = settingsNamespace('adhdgofly')
+/**
+ * Settings namespace for this plugin's configuration. DSH 0.1.2 removed the
+ * `settingsNamespace()` brand helper; the namespace is now a plain string
+ * validated at the type level (`SettingsNamespaceInput`) and again at runtime
+ * (`parseSettingsNamespace`) — lowercase kebab-case.
+ */
+export const NS = 'adhdgofly'
 
 /** Schema resolving the namespace — mirrors the fields in src/client/config.ts. */
 export const SCHEMA = z.object({
@@ -32,10 +37,17 @@ export const SCHEMA = z.object({
 })
 
 export function apply(ctx: unknown, entry?: unknown): void {
-  installSettingsSection(ctx as never, NS, SCHEMA, (entry ?? {}) as never, {
-    // v1 has no host-side runtime to re-configure; the browser half reads the
-    // namespace directly through ctx.settingsScope, so these are no-ops.
-    setSource: () => {},
-    onChange: () => {},
-  })
+  // DSH 0.1.2 removed the top-level `installSettingsSection()` helper; the same
+  // logic now lives on the settings provider as `installSection(owner, …)`.
+  ;(ctx as { inject: (services: string[], cb: (sctx: { settings: SettingsProvider }) => void) => void }).inject(
+    ['settings'],
+    (sctx) => {
+      sctx.settings.installSection(ctx as never, NS, SCHEMA, (entry ?? {}) as never, {
+        // v1 has no host-side runtime to re-configure; the browser half reads the
+        // namespace directly through ctx.settingsScope, so these are no-ops.
+        setSource: () => {},
+        onChange: () => {},
+      })
+    },
+  )
 }
