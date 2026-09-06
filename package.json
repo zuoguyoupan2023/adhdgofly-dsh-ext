@@ -67,5 +67,9 @@
     "test": "node tests/client-smoke.mjs",
     "prepublishOnly": "npm run build:all && npm test"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zuoguyoupan2023/adhdgofly-dsh-ext.git"
+  }
 }
